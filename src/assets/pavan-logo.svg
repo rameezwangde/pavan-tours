@@ -1,0 +1,19 @@
+<svg width="180" height="150" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Pavan Tours</title>
+  <desc id="desc">Pavan Tours sailboat logo with sun, water and wordmark.</desc>
+  <circle cx="50" cy="42" r="30" fill="#FFC629"/>
+  <circle cx="129" cy="37" r="18" fill="#92DFF6" opacity="0.9"/>
+  <circle cx="149" cy="37" r="12" fill="#92DFF6" opacity="0.75"/>
+  <path d="M80 9C103 24 121 43 128 67C105 74 89 71 74 61L80 9Z" fill="#00AEEF"/>
+  <path d="M65 13C66 35 61 57 50 80C60 74 70 68 80 61L65 13Z" fill="#2D4E9E"/>
+  <path d="M33 42C37 35 43 33 51 37" stroke="#2D4E9E" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M46 28C47 35 48 42 49 49" stroke="#2D4E9E" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M41 35L47 39" stroke="#2D4E9E" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M29 89C52 76 80 75 112 82C92 91 64 96 29 89Z" fill="#2D4E9E"/>
+  <path d="M24 112C34 92 54 86 67 96C76 103 72 119 58 124C48 127 40 123 39 116C37 106 48 99 60 103" stroke="#44308C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 121C73 109 78 97 84 86" stroke="#44308C" stroke-width="8" stroke-linecap="round"/>
+  <path d="M82 117C85 104 94 95 104 96C113 97 116 105 111 114C106 123 94 127 88 121" stroke="#44308C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M115 119C119 109 122 100 126 91" stroke="#44308C" stroke-width="8" stroke-linecap="round"/>
+  <path d="M129 118C132 108 138 100 146 100C153 100 157 106 154 114C151 122 142 125 136 120" stroke="#44308C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="98" y="142" fill="#00AEEF" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" letter-spacing="1.5">TOURS</text>
+</svg>
