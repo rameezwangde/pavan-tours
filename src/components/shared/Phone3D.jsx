@@ -194,6 +194,24 @@ const Phone3D = () => {
     canvas.height = 1024;
     const ctx = canvas.getContext('2d');
 
+    function drawQrPattern(x, y, size) {
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(x, y, size, size, 18);
+      ctx.fill();
+
+      ctx.fillStyle = '#111827';
+      const cell = size / 9;
+      [
+        [1, 1], [2, 1], [3, 1], [1, 2], [3, 2], [1, 3], [2, 3], [3, 3],
+        [6, 1], [7, 1], [6, 2], [8, 2], [6, 3], [7, 3], [8, 3],
+        [1, 6], [2, 6], [3, 6], [1, 7], [3, 7], [1, 8], [2, 8],
+        [5, 5], [7, 5], [4, 6], [6, 7], [8, 8], [5, 8],
+      ].forEach(([cx, cy]) => {
+        ctx.fillRect(x + cx * cell, y + cy * cell, cell * 0.78, cell * 0.78);
+      });
+    }
+
     function drawScreenUI() {
       // Background gradient
       const gradient = ctx.createLinearGradient(0, 0, 0, 1024);
@@ -280,17 +298,135 @@ const Phone3D = () => {
       ctx.beginPath();
       ctx.roundRect(170, 990, 170, 6, 3);
       ctx.fill();
+
+      const bg = ctx.createLinearGradient(0, 0, 512, 1024);
+      bg.addColorStop(0, '#f5fbff');
+      bg.addColorStop(0.45, '#ffffff');
+      bg.addColorStop(1, '#dff6ff');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 512, 1024);
+
+      ctx.fillStyle = '#44308c';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 512, 250, [0, 0, 34, 34]);
+      ctx.fill();
+
+      ctx.fillStyle = '#00aeef';
+      ctx.beginPath();
+      ctx.arc(430, 64, 120, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffc629';
+      ctx.beginPath();
+      ctx.arc(50, 130, 46, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 20px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`, 40, 48);
+      ctx.textAlign = 'right';
+      ctx.fillText('5G 100%', 472, 48);
+
+      ctx.textAlign = 'left';
+      ctx.font = '900 38px Georgia, serif';
+      ctx.fillText('Pavan Tours', 40, 118);
+      ctx.font = '900 16px Inter, sans-serif';
+      ctx.fillStyle = '#ffc629';
+      ctx.fillText('DIGITAL TRAVEL COMPANION', 42, 148);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(40, 185, 432, 210, 28);
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#111827';
+      ctx.stroke();
+
+      ctx.fillStyle = '#00aeef';
+      ctx.beginPath();
+      ctx.roundRect(60, 205, 392, 82, 18);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 28px Inter, sans-serif';
+      ctx.fillText('Kashmir Valley', 80, 245);
+      ctx.font = '800 15px Inter, sans-serif';
+      ctx.fillText('CONFIRMED - 6 NIGHTS', 80, 270);
+
+      ctx.fillStyle = '#111827';
+      ctx.font = '900 20px Inter, sans-serif';
+      ctx.fillText('Boarding Pass', 70, 330);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 16px Inter, sans-serif';
+      ctx.fillText('PNQ to SXR  |  Oct 12', 70, 360);
+      drawQrPattern(350, 306, 78);
+
+      [
+        ['Hotel', 'Houseboat stay', '#ffc629', 40, 430],
+        ['Driver', 'Pickup 09:30', '#00aeef', 270, 430],
+        ['Guide', 'Chat active', '#16c866', 40, 548],
+        ['Wallet', 'Vouchers ready', '#44308c', 270, 548],
+      ].forEach(([title, detail, color, x, y]) => {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.roundRect(x, y, 202, 92, 22);
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#111827';
+        ctx.stroke();
+        ctx.fillStyle = color === '#ffc629' ? '#111827' : '#ffffff';
+        ctx.font = '900 20px Inter, sans-serif';
+        ctx.fillText(title, x + 22, y + 36);
+        ctx.font = '700 14px Inter, sans-serif';
+        ctx.fillText(detail, x + 22, y + 64);
+      });
+
+      ctx.fillStyle = '#111827';
+      ctx.beginPath();
+      ctx.roundRect(40, 690, 432, 138, 30);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 24px Inter, sans-serif';
+      ctx.fillText('Trip timeline', 70, 734);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 15px Inter, sans-serif';
+      ctx.fillText('Day 1 - Srinagar arrival', 70, 768);
+      ctx.fillText('Day 2 - Gulmarg excursion', 70, 800);
+      ctx.fillStyle = '#ffc629';
+      ctx.beginPath();
+      ctx.roundRect(310, 742, 120, 42, 18);
+      ctx.fill();
+      ctx.fillStyle = '#111827';
+      ctx.font = '900 14px Inter, sans-serif';
+      ctx.fillText('OPEN MAP', 330, 768);
+
+      ctx.fillStyle = '#00aeef';
+      ctx.beginPath();
+      ctx.roundRect(40, 860, 432, 72, 24);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 21px Inter, sans-serif';
+      ctx.fillText('Need help? Call your tour expert', 70, 905);
+
+      ctx.fillStyle = 'rgba(17,24,39,0.45)';
+      ctx.beginPath();
+      ctx.roundRect(170, 982, 172, 7, 4);
+      ctx.fill();
     }
 
     drawScreenUI();
     const screenTexture = new THREE.CanvasTexture(canvas);
     screenTexture.needsUpdate = true;
+    screenTexture.colorSpace = THREE.SRGBColorSpace;
+    screenMaterial.map = screenTexture;
+    screenMaterial.color.set(0xffffff);
+    screenMaterial.needsUpdate = true;
 
     const screenUI = new THREE.Mesh(
       new THREE.ShapeGeometry(createRoundedRectShape(W - BZ * 3, H - BZ * 3, R - BZ * 1.5), 32),
-      new THREE.MeshBasicMaterial({ map: screenTexture, transparent: true, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: screenTexture, transparent: false, depthWrite: false, depthTest: false, side: THREE.FrontSide })
     );
-    screenUI.position.z = D / 2 + BR + 0.00015;
+    screenUI.renderOrder = 10;
+    screenUI.position.z = D / 2 + BR + 0.0007;
     phoneGroup.add(screenUI);
 
     // Lighting
@@ -311,8 +447,8 @@ const Phone3D = () => {
     rimLight.position.set(0, 0, -0.5);
     scene.add(rimLight);
 
-    phoneGroup.rotation.x = 0.05;
-    phoneGroup.rotation.y = -0.25;
+    phoneGroup.rotation.x = 0.02;
+    phoneGroup.rotation.y = -0.08;
 
     // Animation Loop
     const timer = new THREE.Timer();
